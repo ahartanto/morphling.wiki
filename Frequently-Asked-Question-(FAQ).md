@@ -23,7 +23,9 @@ The database transaction allowed you to do the operation using the master databa
 
 ### **I am using database transaction to read from master, But it makes my operation do the locking?**
 Here is the charm of database transaction, its preserve you to have consistency. There are 4 or even more isolation level available on mysql, let we discussed only 4 of them:
-* READ UNCOMMITTED
-* READ COMMITTED
-* REPEATABLE READ
-* SERIALIZABLE
+* READ UNCOMMITTED - No Lock. 
+* READ COMMITTED -  any uncommitted changes are not visible to any other transaction until the change is committed.
+* REPEATABLE READ - MySQL Default Isolation level. returns the same result set throughout the transaction execution for the same SELECT run any number of times during the progression of a transaction.
+* SERIALIZABLE - It is similar to REPEATABLE READ with the additional restriction that row selected by one transaction cannot be changed by another until the first transaction finishes.
+
+Note: some rdms might has different isolation level & default
