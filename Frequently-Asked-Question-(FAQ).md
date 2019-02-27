@@ -21,7 +21,7 @@ Luckily MYSQL support the transaction as it has the ACID(atomicity, consistency,
 
 The database transaction allowed you to do the operation using the master database. So the DML that you execute will be done on master database.
 
-### **I am using database transaction to read from master, But it makes my operation do the locking?**
+### **I am using database transaction to read from master, But it makes my operation lock the row?**
 Here is the charm of database transaction, its preserve you to have consistency. There are 4 or even more isolation level available on mysql, let we discussed only 4 of them:
 * READ UNCOMMITTED - No Lock. 
 * READ COMMITTED -  any uncommitted changes are not visible to any other transaction until the change is committed.
@@ -29,3 +29,8 @@ Here is the charm of database transaction, its preserve you to have consistency.
 * SERIALIZABLE - It is similar to REPEATABLE READ with the additional restriction that row selected by one transaction cannot be changed by another until the first transaction finishes.
 
 Note: some rdms might has different isolation level & default
+
+So you can use the beginTx with TxOptions:
+sql.TxOptions{
+	Isolation:sql.LevelReadUncommitted,
+}
